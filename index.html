@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Artefact — Minecraft сервер</title>
 <meta name="description" content="Artefact — Minecraft сервер с дружным комьюнити, честной экономикой и строгой модерацией. Заходи по IP и играй.">
+<meta name="theme-color" content="#0d0d0d">
+<meta property="og:title" content="Artefact — Minecraft сервер">
+<meta property="og:description" content="Дружное комьюнити, честная экономика и строгая модерация. Заходи по IP и играй.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="avatarX2dd.png">
+<link rel="icon" href="avatarX2dd.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
@@ -41,6 +47,18 @@ h1,h2,h3{font-family:var(--pix);font-weight:700;margin:0;color:#fff;letter-spaci
 .btn-ghost{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;padding:16px 28px;font-size:16px;font-weight:600}
 .btn-ghost:hover{background:rgba(255,255,255,.1)}
 
+.links a.l.active{color:var(--gold)}
+.nav-ip{background:rgba(184,147,67,.1);border:1px solid rgba(184,147,67,.35);color:var(--gold-l);font-family:var(--pix);font-size:14px;border-radius:8px;padding:8px 14px;cursor:pointer;transition:background .2s,border-color .2s}
+.nav-ip:hover{background:rgba(184,147,67,.2);border-color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#161616;border:1px solid rgba(184,147,67,.5);color:var(--gold-l);padding:12px 20px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:200}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.rules li{display:flex;gap:16px;background:var(--bg3);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.rules li::before{content:'';flex:none;width:22px;height:22px;margin-top:2px;background:var(--gold);clip-path:polygon(0 50%,15% 35%,38% 58%,85% 10%,100% 25%,38% 90%)}
+.rules b{display:block;color:#fff;font-size:17px;margin-bottom:4px}
+.rules span{color:#8e8e8e;font-size:15px}
+.rules-note{margin-top:24px;color:var(--dim);font-size:14px}
+.rules-note a{color:var(--blurple)}
 /* hero */
 .hero{padding:170px 0 110px;background:radial-gradient(circle at 80% 20%,rgba(184,147,67,.1),transparent 40%),radial-gradient(circle at 15% 85%,rgba(88,101,242,.08),transparent 40%),var(--bg)}
 .hero .wrap{display:flex;align-items:center;gap:56px}
@@ -122,7 +140,7 @@ footer a:hover{color:var(--gold);text-decoration:underline}
 }
 @media(max-width:600px){
   .links a.l{display:none}
-  .grid2,.stats .wrap{grid-template-columns:1fr}
+  .grid2,.stats .wrap,.rules{grid-template-columns:1fr}
   .btns .btn{width:100%;text-align:center}
   .sec-title{font-size:30px}
   .cta h2{font-size:32px}
@@ -140,8 +158,10 @@ footer a:hover{color:var(--gold);text-decoration:underline}
       <a href="#modes" class="l">Режимы</a>
       <a href="#features" class="l">Преимущества</a>
       <a href="#join" class="l">Как зайти</a>
+      <a href="#rules" class="l">Правила</a>
       <a href="#faq" class="l">FAQ</a>
-      <a href="https://discord.gg/WVSz9wKpMW" target="_blank" rel="noopener" class="btn btn-dc btn-sm">Войти в Discord</a>
+      <button class="nav-ip js-copy-quiet" type="button" title="Скопировать IP"><span class="js-ip">play.artefact.example</span></button>
+      <a href="https://discord.gg/WVSz9wKpMW" target="_blank" rel="noopener" class="btn btn-dc btn-sm">Discord</a>
     </div>
   </div>
 </nav>
@@ -216,14 +236,29 @@ footer a:hover{color:var(--gold);text-decoration:underline}
   </div>
 </section>
 
+<section id="rules">
+  <div class="wrap">
+    <h2 class="sec-title">Правила сервера</h2>
+    <p class="sec-desc">Их немного, и они держат сервер приятным для всех. Полный список лежит в Discord.</p>
+    <ul class="rules">
+      <li><div><b>Уважай других игроков</b><span>Без оскорблений, травли и токсичности в чате и голосовых каналах.</span></div></li>
+      <li><div><b>Не трогай чужое</b><span>Гриферство, кражи и разрушение чужих построек запрещены. Приваты защитят дом, а нарушителя откатим.</span></div></li>
+      <li><div><b>Играй честно</b><span>Читы, макросы и использование багов ради выгоды ведут к бану.</span></div></li>
+      <li><div><b>Без спама и рекламы</b><span>Не рекламируй чужие серверы и не флуди. Просьбы и жалобы пиши модераторам.</span></div></li>
+    </ul>
+    <p class="rules-note">Подробнее о том, какие данные мы храним при игре, читайте в <a href="privacy.html">политике конфиденциальности</a>.</p>
+  </div>
+</section>
+
 <section id="faq" class="alt">
   <div class="wrap">
     <h2 class="sec-title">Частые вопросы</h2>
     <div class="faq">
       <details><summary>Какая версия Minecraft нужна?</summary><p>Актуальная версия сервера указана в нашем Discord в канале с информацией. Играть можно с Java Edition, а через специальный адрес и с Bedrock.</p></details>
-      <details><summary>Нужна ли лицензия?</summary><p>Для безопасности мира и защиты аккаунтов мы работаем только с лицензионными аккаунтами Minecraft.</p></details>
+      <details><summary>Нужна ли лицензия?</summary><p>Нет, лицензия не обязательна. Сервер адаптирован под любой лаунчер, в том числе неофициальный, так что заходить можно с любого клиента.</p></details>
       <details><summary>Как получить доступ к вайтлисту?</summary><p>Вступи в Discord, прочитай правила и оставь заявку в канале для новичков. Модераторы отвечают быстро.</p></details>
       <details><summary>Есть ли ограничения по возрасту или опыту?</summary><p>Нет. Главное требование — уважение к другим игрокам. Новички и опытные строители одинаково рады.</p></details>
+    <details><summary>Что будет, если меня забанили по ошибке?</summary><p>Напиши модераторам в Discord и приложи описание ситуации. Каждый бан можно оспорить, и мы разбираем такие обращения вручную.</p></details>
     </div>
   </div>
 </section>
@@ -241,6 +276,8 @@ footer a:hover{color:var(--gold);text-decoration:underline}
   &copy; 2026 Artefact. Не является продуктом Mojang AB и не связан с ней.<br>
   <a href="privacy.html">Политика конфиденциальности</a>
 </footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
   // === Настройки: замените на реальный адрес сервера ===
@@ -267,14 +304,30 @@ footer a:hover{color:var(--gold);text-decoration:underline}
   })();
 
   // Копирование IP
-  document.querySelectorAll('.js-copy').forEach(btn => {
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  function showToast(msg){
+    toast.textContent = msg; toast.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+  document.querySelectorAll('.js-copy, .js-copy-quiet').forEach(btn => {
     btn.addEventListener('click', async () => {
       const hint = btn.querySelector('small');
-      try { await navigator.clipboard.writeText(SERVER_IP); hint.textContent = 'Скопировано!'; }
-      catch { hint.textContent = 'Выделите и скопируйте'; }
-      setTimeout(() => hint.textContent = 'Копировать', 2000);
+      let ok = true;
+      try { await navigator.clipboard.writeText(SERVER_IP); } catch { ok = false; }
+      showToast(ok ? `IP ${SERVER_IP} скопирован` : 'Не удалось скопировать. Выделите адрес вручную');
+      if (hint) { hint.textContent = ok ? 'Скопировано!' : 'Выделите вручную'; setTimeout(() => hint.textContent = 'Копировать', 2000); }
     });
   });
+
+  // Подсветка текущего раздела в меню
+  const navLinks = [...document.querySelectorAll('.links a.l')];
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  navLinks.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t) io.observe(t); });
 
   // Статус Minecraft-сервера
   function updateMC() {
